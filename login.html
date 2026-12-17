@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ยืมง่าย888 | เข้าสู่ระบบ</title>
+  <title>ยืมง่าย888 | เข้าสู่ระบบและสมัครสมาชิก</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -150,6 +150,14 @@
       margin-bottom: 16px;
     }
 
+    .register-only {
+      display: none;
+    }
+
+    .register-only.show {
+      display: block;
+    }
+
     label {
       display: block;
       font-weight: 500;
@@ -172,6 +180,12 @@
       border-color: var(--navy-mid);
     }
 
+    .action-buttons {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
     .btn-submit {
       width: 100%;
       padding: 12px 18px;
@@ -183,11 +197,28 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 4px;
     }
 
     .btn-submit:hover {
       filter: brightness(1.04);
+    }
+
+    .btn-register {
+      width: 100%;
+      padding: 11px 18px;
+      border: 1.5px solid var(--navy);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-register:hover {
+      background: var(--bg-light);
     }
 
     .message-box {
@@ -256,13 +287,18 @@
   </header>
 
   <main class="login-main">
-    <section class="login-card" aria-label="แบบฟอร์มเข้าสู่ระบบ">
-      <h1>เข้าสู่ระบบ</h1>
-      <p class="sub">ลงชื่อเข้าใช้งานบัญชี <strong>ยืมง่าย888</strong></p>
+    <section class="login-card" aria-label="แบบฟอร์มเข้าสู่ระบบและสมัครสมาชิก">
+      <h1 id="formTitle">เข้าสู่ระบบ</h1>
+      <p class="sub" id="formSubtitle">ลงชื่อเข้าใช้งานบัญชี <strong>ยืมง่าย888</strong></p>
 
       <div class="draft-banner" id="draftBanner"></div>
 
-      <form id="loginForm">
+      <form id="authForm">
+        <div class="form-group register-only" id="fullNameGroup">
+          <label for="fullName">ชื่อ-นามสกุล</label>
+          <input type="text" id="fullName" placeholder="เช่น สมชาย ใจดี" />
+        </div>
+
         <div class="form-group">
           <label for="userId">เบอร์โทรศัพท์หรืออีเมล</label>
           <input type="text" id="userId" placeholder="เช่น 08X-XXX-XXXX หรือ name@example.com" />
@@ -273,7 +309,10 @@
           <input type="password" id="password" placeholder="กรอกรหัสผ่านอย่างน้อย 6 ตัวอักษร" />
         </div>
 
-        <button type="submit" class="btn-submit">เข้าสู่ระบบ</button>
+        <div class="action-buttons">
+          <button type="submit" class="btn-submit" id="primaryBtn">เข้าสู่ระบบ</button>
+          <button type="button" class="btn-register" id="toggleRegisterBtn">สมัครสมาชิก</button>
+        </div>
       </form>
 
       <div class="message-box" id="messageBox"></div>
@@ -296,10 +335,18 @@
 
   <script>
     const draftBanner = document.getElementById('draftBanner');
-    const loginForm = document.getElementById('loginForm');
+    const authForm = document.getElementById('authForm');
+    const formTitle = document.getElementById('formTitle');
+    const formSubtitle = document.getElementById('formSubtitle');
+    const fullNameGroup = document.getElementById('fullNameGroup');
+    const fullNameInput = document.getElementById('fullName');
     const userIdInput = document.getElementById('userId');
     const passwordInput = document.getElementById('password');
+    const primaryBtn = document.getElementById('primaryBtn');
+    const toggleRegisterBtn = document.getElementById('toggleRegisterBtn');
     const messageBox = document.getElementById('messageBox');
+
+    let isRegisterMode = false;
 
     const rawDraft = sessionStorage.getItem('loanDraft');
     if (rawDraft) {
@@ -315,12 +362,43 @@
       }
     }
 
-    loginForm.addEventListener('submit', (event) => {
+    function setRegisterMode(register) {
+      isRegisterMode = register;
+      messageBox.className = 'message-box';
+      messageBox.textContent = '';
+
+      if (isRegisterMode) {
+        formTitle.textContent = 'สมัครสมาชิก';
+        formSubtitle.innerHTML = 'สร้างบัญชีใหม่สำหรับใช้งาน <strong>ยืมง่าย888</strong>';
+        fullNameGroup.classList.add('show');
+        primaryBtn.textContent = 'ยืนยันสมัครสมาชิก';
+        toggleRegisterBtn.textContent = 'กลับไปหน้าเข้าสู่ระบบ';
+      } else {
+        formTitle.textContent = 'เข้าสู่ระบบ';
+        formSubtitle.innerHTML = 'ลงชื่อเข้าใช้งานบัญชี <strong>ยืมง่าย888</strong>';
+        fullNameGroup.classList.remove('show');
+        primaryBtn.textContent = 'เข้าสู่ระบบ';
+        toggleRegisterBtn.textContent = 'สมัครสมาชิก';
+      }
+    }
+
+    toggleRegisterBtn.addEventListener('click', () => {
+      setRegisterMode(!isRegisterMode);
+    });
+
+    authForm.addEventListener('submit', (event) => {
       event.preventDefault();
+      const fullName = fullNameInput.value.trim();
       const userId = userIdInput.value.trim();
       const password = passwordInput.value;
 
       messageBox.className = 'message-box';
+
+      if (isRegisterMode && !fullName) {
+        messageBox.classList.add('error');
+        messageBox.textContent = 'กรุณากรอกชื่อ-นามสกุลให้ครบถ้วนครับ';
+        return;
+      }
 
       if (!userId || !password) {
         messageBox.classList.add('error');
@@ -335,7 +413,11 @@
       }
 
       messageBox.classList.add('success');
-      messageBox.textContent = `เข้าสู่ระบบสำเร็จสำหรับบัญชี "${userId}"`;
+      if (isRegisterMode) {
+        messageBox.textContent = `สมัครสมาชิกสำเร็จสำหรับคุณ ${fullName} (${userId})`;
+      } else {
+        messageBox.textContent = `เข้าสู่ระบบสำเร็จสำหรับบัญชี "${userId}"`;
+      }
     });
   </script>
 </body>
