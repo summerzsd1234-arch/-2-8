@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ยืมง่าย888 | เกี่ยวกับเรา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-dark: #0b2244;
+      --navy: #0f2c59;
+      --navy-mid: #1a4b84;
+      --gold: #f5b82e;
+      --gold-light: #ffd166;
+      --bg-light: #f4f7fb;
+      --white: #ffffff;
+      --text-dark: #162238;
+      --text-muted: #5c6b82;
+      --border: #dce4f0;
+      --shadow: 0 12px 32px rgba(11, 34, 68, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.35rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .brand span.num {
+      color: var(--gold-light);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: rgba(255, 209, 102, 0.16);
+      color: var(--gold-light);
+    }
+
+    nav a.btn-login {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
+      font-weight: 600;
+    }
+
+    nav a.btn-login:hover {
+      filter: brightness(1.05);
+      color: var(--navy-dark);
+    }
+
+    .page-banner {
+      background: radial-gradient(circle at top right, #235c9e 0%, var(--navy) 52%, var(--navy-dark) 100%);
+      color: var(--white);
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      margin-bottom: 8px;
+    }
+
+    .page-banner h1 span {
+      color: var(--gold-light);
+    }
+
+    .page-banner p {
+      color: #dbe6f5;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      color: var(--navy);
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-light);
+      border-radius: 14px;
+      padding: 18px;
+      border-left: 4px solid var(--gold);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .stat-box span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .faq-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-item h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #c7d5e8;
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--gold-light);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">∞</span>
+        <span>ยืมง่าย<span class="num">888</span></span>
+      </a>
+      <nav aria-label="เมนูหลัก">
+        <a href="index.html">หน้าแรก</a>
+        <a href="about.html" class="active">เกี่ยวกับเรา</a>
+        <a href="login.html" class="btn-login">เข้าสู่ระบบ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <h1>เกี่ยวกับ <span>ยืมง่าย888</span></h1>
+    <p>แพลตฟอร์มจำลองระบบยืมเงินออนไลน์ที่เน้นความชัดเจน ใช้งานง่าย และตรวจสอบยอดผ่อนได้ล่วงหน้า</p>
+  </section>
+
+  <main class="container">
+    <section class="card">
+      <h2>ภาพรวมของระบบ</h2>
+      <p>
+        <strong>ยืมง่าย888</strong> ออกแบบมาเพื่อให้ผู้ใช้งานสามารถคำนวณวงเงินและระยะเวลาผ่อนชำระด้วยตนเอง
+        พร้อมจัดวางข้อมูลสำคัญให้เข้าใจง่ายในไม่กี่ขั้นตอน โดยเน้นโทนสีน้ำเงินเข้มตัดทองเพื่อความชัดเจนและน่าเชื่อถือ
+      </p>
+      <div class="grid-3">
+        <div class="stat-box">
+          <strong>1,000 – 30,000 บาท</strong>
+          <span>ช่วงวงเงินที่เลือกคำนวณได้</span>
+        </div>
+        <div class="stat-box">
+          <strong>3 – 24 เดือน</strong>
+          <span>ระยะเวลาผ่อนชำระที่ปรับได้</span>
+        </div>
+        <div class="stat-box">
+          <strong>0.83% / เดือน</strong>
+          <span>อัตราอ้างอิงตัวอย่างในระบบ</span>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a href="index.html" class="btn-gold">ไปที่หน้าคำนวณสินเชื่อ</a>
+        <a href="login.html" class="btn-outline">เข้าสู่ระบบบัญชี</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>คำถามที่พบบ่อย</h2>
+      <div class="faq-item">
+        <h3>สามารถเปลี่ยนจำนวนเงินและจำนวนงวดได้กี่ครั้ง?</h3>
+        <p>สามารถเลื่อนแถบปรับค่าได้ตลอดเวลา ยอดผ่อนต่อเดือนและยอดรวมโดยประมาณจะอัปเดตทันที</p>
+      </div>
+      <div class="faq-item">
+        <h3>หากเลือกวงเงินไว้ที่หน้าแรก จะไปต่อที่หน้าเข้าสู่ระบบได้ไหม?</h3>
+        <p>ได้ครับ เมื่อกดปุ่มสมัครยืมเงินทันที ระบบจะเก็บค่าที่เลือกไว้ชั่วคราวและพาไปยังหน้าเข้าสู่ระบบ</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>ยืมง่าย888 — ระบบยืมเงินออนไลน์</div>
+    <div style="margin-top: 6px;">
+      <a href="index.html">หน้าแรก</a> |
+      <a href="about.html">เกี่ยวกับเรา</a> |
+      <a href="login.html">เข้าสู่ระบบ</a>
+    </div>
+  </footer>
+</body>
+</html>
